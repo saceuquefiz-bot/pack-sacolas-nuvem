@@ -159,6 +159,15 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
 #hero .hero-extra{font-size:14.5px;line-height:1.5;margin-bottom:var(--sp-5)}
 }
 </style>
+<style id="hero-price-css">
+#hero .hero-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 0;text-align:center}
+#hero .hero-price p{margin:0}
+#hero .hero-price .hp-line{font-size:17px;line-height:1.3;font-weight:600;color:#1B2A4A}
+#hero .hero-price .hp-line strong{font-weight:800;color:var(--pink);background:linear-gradient(transparent 62%,rgba(233,30,99,.20) 62%);padding:0 3px;white-space:nowrap}
+#hero .hero-price .hp-note{font-size:13px;line-height:1.35;color:#1B2A4A;opacity:.85;text-wrap:balance}
+@media (max-width:560px){#hero .hero-price .hp-line{font-size:16px}#hero .hero-price .hp-note{font-size:12.5px}}
+#hero .hero-benefits .hb-release{margin-bottom:-8px}
+</style>
 <section id="hero">
     <div class="container">
       <div class="hero-inner">
@@ -171,6 +180,10 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
         <p class="hero-extra reveal"><svg class="hx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg>Trabalhe de casa, transforme sua criatividade em oportunidades de <strong>renda extra</strong> e venda suas Sacolas Nuvem personalizadas para mais clientes.</p>
         <div class="hero-ctas reveal">
           <a href="#oferta" class="btn btn-primary">Quero minhas 100 artes agora</a>
+          <div class="hero-price">
+            <p class="hp-line"><strong>A partir de R$ 19,90</strong> · pagamento único</p>
+            <p class="hp-note">Com poucos pedidos de sacola você já paga o investimento.</p>
+          </div>
           <div class="hero-benefits">
             <p class="hb-release"><svg class="hb-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4.5 13.5H11l-1 8.5 9-11.5h-6.5l1-8.5z"/></svg><span>Liberação em <strong>menos de 2 minutos</strong> no seu e-mail</span></p>
             <ul class="hb-list">
@@ -234,7 +247,7 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
 @media (max-width:639px){
 #vitrine .vitrine-grid{columns:2 120px;column-gap:12px}
 #vitrine .vitrine-item{margin-bottom:12px}
-#vitrine .vitrine-item .tag{left:6px;bottom:6px;font-size:11px;padding:4px 9px}
+#vitrine .vitrine-item .tag{left:6px;bottom:6px;font-size:12px;padding:4px 9px}
 #vitrine .vitrine-more{min-height:0;height:100%;padding:var(--sp-3);font-size:13px}
 }
 </style>
@@ -536,11 +549,18 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
   <!-- ============================================
        11. CARROSSEL 2 — temas organizados (efeito gaveta)
        ============================================ -->
+  <style id="temas-touch-css">
+/* Título da seção "Tudo no seu lugar": versão para mouse (padrão) e versão para telas de toque */
+#temas .section-head h2 .tt-touch{display:none}
+@media (hover:none) and (pointer:coarse){#temas .section-head h2 .tt-mouse{display:none}#temas .section-head h2 .tt-touch{display:inline}}
+/* Pastas em telas de toque: abrem/fecham por estado (.is-open), sem depender de :hover/:focus (evita "hover preso" no iOS) */
+@media (hover:none) and (pointer:coarse){#temas .drawer{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#temas .drawer:hover .drawer-front,#temas .drawer:focus-within .drawer-front{transform:none}#temas .drawer.is-open .drawer-front{transform:translateY(-100%)}}
+  </style>
   <section id="temas" class="section section-alt">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow reveal">Tudo no seu lugar</span>
-        <h2 class="reveal">Passe o mouse e abra cada pasta</h2>
+        <h2 class="reveal"><span class="tt-mouse">Passe o mouse e abra cada pasta</span><span class="tt-touch">Toque para explorar cada pasta</span></h2>
       </div>
       <div class="drawer-grid reveal-stagger">
         <div class="drawer" tabindex="0">
@@ -562,6 +582,23 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
       </div>
     </div>
   </section>
+<script id="temas-touch-js">
+(function(){
+  var mq=window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)');
+  var ds=[].slice.call(document.querySelectorAll('#temas .drawer'));
+  if(!mq||!ds.length)return;
+  function closeAll(except){ds.forEach(function(d){if(d!==except)d.classList.remove('is-open');});}
+  ds.forEach(function(d){
+    function toggle(){if(!mq.matches)return;var open=!d.classList.contains('is-open');closeAll(d);d.classList.toggle('is-open',open);}
+    d.addEventListener('click',toggle);
+    d.addEventListener('keydown',function(e){if(mq.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle();}});
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(!mq.matches)return;
+    if(!(e.target.closest&&e.target.closest('#temas .drawer')))closeAll(null);
+  },{passive:true});
+})();
+</script>
 
   <!-- ============================================
        12. EDITÁVEL NO CANVA — demonstração simulada
@@ -807,7 +844,7 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
 #oferta .of-bslot{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;width:100%;border:2px dashed #E9A9C2;background:var(--bg-alt);border-radius:var(--r-sm);color:var(--pink);font-family:var(--font-display);font-weight:800;font-size:10px;letter-spacing:.06em;padding:4px;margin-bottom:8px}
 #oferta .of-bimg{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:49% 50%;border-radius:var(--r-sm);margin-bottom:8px}
 #oferta .of-bimg-fontes{object-position:50% 45%;border:1px solid #F3C6D7}
-#oferta .of-btag{display:inline-block;font-family:var(--font-display);font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--purple);padding:3px 10px;border-radius:var(--r-full);margin-bottom:6px}
+#oferta .of-btag{display:inline-block;font-family:var(--font-display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--purple);padding:3px 10px;border-radius:var(--r-full);margin-bottom:6px}
 #oferta .of-bonus h5{margin:0 0 4px;font-family:var(--font-display);font-weight:800;font-size:12.5px;line-height:1.2;text-transform:uppercase;color:var(--text)}
 #oferta .of-bonus p{margin:0;font-size:11.5px;line-height:1.35;color:var(--text-secondary)}
 #oferta .of-hi{color:var(--pink);font-weight:800;text-transform:uppercase}
@@ -852,6 +889,21 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
   <!-- ============================================
        17. PROVA SOCIAL — mosaico de entregas reais
        ============================================ -->
+<style id="prova-carousel-css">
+#prova .proof-carousel{--pc-w:clamp(230px,72vw,300px);--pc-gap:14px;position:relative;margin:0 auto;max-width:1100px;background:radial-gradient(60% 75% at 50% 50%,rgba(233,30,99,.09),transparent 72%)}
+#prova .pc-viewport{overflow:hidden;padding:22px 0 50px;margin-bottom:-14px;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+#prova .pc-viewport.is-dragging{cursor:grabbing}
+#prova .pc-track{display:flex;gap:var(--pc-gap);width:max-content;margin:0;padding:0;list-style:none;will-change:transform}
+#prova .pc-card{flex:0 0 var(--pc-w);aspect-ratio:1031/1280;display:flex;align-items:center;justify-content:center;background:#0D1015;border:1px solid rgba(233,30,99,.22);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(233,30,99,.14),0 3px 10px rgba(31,41,55,.10)}
+#prova .pc-card img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
+@media (min-width:768px){#prova .proof-carousel{--pc-w:300px;--pc-gap:20px}}
+@media (prefers-reduced-motion:reduce){
+#prova .pc-viewport{overflow-x:auto;touch-action:auto;cursor:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none}
+#prova .pc-card{scroll-snap-align:center}
+#prova .pc-card[aria-hidden="true"]{display:none}
+#prova .pc-track{padding:0 var(--sp-3)}
+}
+</style>
   <section id="prova" class="section section-alt">
     <div class="container">
       <div class="section-head">
@@ -859,7 +911,57 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
         <h2 class="reveal">Veja o que nossas clientes estão dizendo!</h2>
         <p class="reveal">Confira os feedbacks de quem já adquiriu o Pack e conheça a experiência de outras artesãs com nossos moldes.</p>
       </div>
-      <div class="proof-mosaic reveal-stagger"><div class="pm pm-single pm-portrait"><img decoding="async" width="1284" height="2316" src="images/prova-02.webp" alt="Prova social: clientes reais aprovando o Pack Sacolas Nuvem" loading="lazy"></div></div><p class="proof-caption">Fotos reais de sacolas produzidas com o Pack Sacolas Nuvem</p>
+      <div class="proof-carousel reveal" role="region" aria-roledescription="carrossel" aria-label="Feedbacks de clientes">
+        <div class="pc-viewport">
+        <ul class="pc-track">
+          <li class="pc-card"><img src="images/prova-cliente-01.webp" width="1031" height="1280" alt="Print de conversa no Instagram: cliente diz que comprou as sacolas, está amando e já teve a primeira encomenda" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card"><img src="images/prova-cliente-02.webp" width="944" height="1280" alt="Print de conversa no Instagram: cliente conta que pela primeira vez conseguiu aprender a cortar e a sacola ficou 100%" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card"><img src="images/prova-cliente-03.webp" width="1031" height="1280" alt="Print de conversa no Instagram: cliente diz que já fez algumas sacolas de teste e que as artes são lindas" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card"><img src="images/prova-cliente-04.webp" width="1031" height="1280" alt="Print de conversa no Instagram: cliente diz que amou e que as sacolinhas são lindas" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card"><img src="images/prova-cliente-05.webp" width="944" height="1280" alt="Print de conversa no Instagram: cliente iniciando na Shopee diz que o pack de sacolas pequenas ajudou demais" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card" aria-hidden="true"><img src="images/prova-cliente-01.webp" width="1031" height="1280" alt="" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card" aria-hidden="true"><img src="images/prova-cliente-02.webp" width="944" height="1280" alt="" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card" aria-hidden="true"><img src="images/prova-cliente-03.webp" width="1031" height="1280" alt="" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card" aria-hidden="true"><img src="images/prova-cliente-04.webp" width="1031" height="1280" alt="" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="pc-card" aria-hidden="true"><img src="images/prova-cliente-05.webp" width="944" height="1280" alt="" loading="lazy" decoding="async" draggable="false"></li>
+        </ul>
+        </div>
+      </div>
+<script id="prova-carousel-js">
+(function(){
+  var vp=document.querySelector('#prova .pc-viewport'),tr=document.querySelector('#prova .pc-track');
+  if(!vp||!tr)return;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var SPEED=34,pos=0,loop=0,last=0,raf=0,visible=false,hover=false,drag=false,sx=0,sp=0;
+  function measure(){var c=tr.children;if(c.length>=10)loop=c[5].offsetLeft-c[0].offsetLeft;}
+  function apply(){if(loop){pos=((pos%loop)-loop)%loop;}tr.style.transform='translate3d('+pos+'px,0,0)';}
+  function tick(t){
+    raf=0;if(mq.matches||!visible||document.hidden)return;
+    var dt=last?Math.min(t-last,64):0;last=t;
+    if(!hover&&!drag){pos-=SPEED*dt/1000;apply();}
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){if(!raf&&!mq.matches&&visible){last=0;raf=requestAnimationFrame(tick);}}
+  function mode(){
+    if(mq.matches){tr.style.transform='';pos=0;}else{measure();apply();start();}
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)start();},{rootMargin:'120px'}).observe(vp);
+  }else{visible=true;}
+  vp.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true;});
+  vp.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;drag=false;vp.classList.remove('is-dragging');}});
+  vp.addEventListener('pointerdown',function(e){if(mq.matches)return;drag=true;sx=e.clientX;sp=pos;vp.classList.add('is-dragging');try{vp.setPointerCapture(e.pointerId);}catch(_){}});
+  vp.addEventListener('pointermove',function(e){if(!drag)return;pos=sp+(e.clientX-sx);apply();});
+  function end(){if(!drag)return;drag=false;vp.classList.remove('is-dragging');last=0;}
+  vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
+  window.addEventListener('resize',function(){measure();apply();});
+  window.addEventListener('load',function(){measure();apply();});
+  if(mq.addEventListener)mq.addEventListener('change',mode);
+  mode();
+})();
+</script>
+
     </div>
   </section>
 
