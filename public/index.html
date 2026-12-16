@@ -942,11 +942,12 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
     raf=requestAnimationFrame(tick);
   }
   function start(){if(!raf&&!mq.matches&&visible){last=0;raf=requestAnimationFrame(tick);}}
+  function ensure(){if(!loop){measure();apply();}}
   function mode(){
-    if(mq.matches){tr.style.transform='';pos=0;}else{measure();apply();start();}
+    if(mq.matches){tr.style.transform='';pos=0;}else if(visible){ensure();start();}
   }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)start();},{rootMargin:'120px'}).observe(vp);
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible){ensure();start();}},{rootMargin:'120px'}).observe(vp);
   }else{visible=true;}
   vp.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true;});
   vp.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;drag=false;vp.classList.remove('is-dragging');}});
@@ -955,8 +956,8 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
   function end(){if(!drag)return;drag=false;vp.classList.remove('is-dragging');last=0;}
   vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
-  window.addEventListener('resize',function(){measure();apply();});
-  window.addEventListener('load',function(){measure();apply();});
+  window.addEventListener('resize',function(){loop=0;if(visible)ensure();});
+  window.addEventListener('load',function(){loop=0;if(visible)ensure();});
   if(mq.addEventListener)mq.addEventListener('change',mode);
   mode();
 })();
@@ -968,11 +969,42 @@ src="https://www.facebook.com/tr?id=233106869637236&ev=PageView&noscript=1"/></n
   <!-- ============================================
        18. AUTORIDADE
        ============================================ -->
+  <style id="historia-css">
+#autoridade .story{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"title photo" "text photo";grid-template-rows:auto auto;align-content:center;column-gap:clamp(40px,6vw,80px);align-items:center;max-width:1040px;margin:0 auto}
+#autoridade .story-title{grid-area:title;align-self:end;font-size:clamp(32px,3.5vw,44px);line-height:1.1;margin:0 0 var(--sp-5);color:var(--text)}
+#autoridade .story-title span{color:var(--pink)}
+#autoridade .story-text{grid-area:text;align-self:start}
+#autoridade .story-text p{font-size:18px;line-height:1.7;color:var(--text-secondary);margin:0 0 var(--sp-4)}
+#autoridade .story-text p:first-child{color:var(--text);font-size:19px}
+#autoridade .story-text .st-hl{color:var(--pink);font-weight:700;background:linear-gradient(transparent 62%,rgba(233,30,99,.13) 62%);padding:0 2px}
+#autoridade .story-text .st-close{color:var(--text);font-weight:600;margin:var(--sp-5) 0 0;padding-left:var(--sp-4);border-left:3px solid var(--pink-light)}
+#autoridade .story-photo{grid-area:photo;position:relative;justify-self:center;width:100%;max-width:440px;margin:0}
+#autoridade .story-photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border-radius:30px;background:linear-gradient(145deg,rgba(255,90,165,.22),rgba(139,92,246,.14));z-index:0}
+#autoridade .story-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:1086/1448;border-radius:28px;box-shadow:var(--shadow-lg);background:var(--bg-alt)}
+@media (max-width:860px){
+#autoridade .story{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "photo" "text";row-gap:0;max-width:560px}
+#autoridade .story-title{align-self:auto;text-align:center;margin:0 0 var(--sp-5)}
+#autoridade .story-photo{max-width:340px;margin:0 auto var(--sp-6)}
+#autoridade .story-photo::before{inset:12px -12px -12px 12px;border-radius:26px}
+#autoridade .story-photo img{border-radius:24px}
+#autoridade .story-text p{font-size:17px}
+#autoridade .story-text p:first-child{font-size:17px;color:var(--text-secondary)}
+}
+  </style>
   <section id="autoridade" class="section">
     <div class="container">
-      <div class="authority-box reveal">
-        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
-        <p>O Pack Sacolas Nuvem nasceu da rotina de uma designer especializada em papelaria personalizada, que estuda tendências e o que realmente vende, para transformar isso em um caminho mais simples para outras artesãs.</p>
+      <div class="story reveal">
+        <h2 class="story-title">Prazer, eu sou a <span>Mari!</span>&nbsp;💗</h2>
+        <div class="story-text">
+          <p>Sou mãe de duas meninas, designer e apaixonada por trabalhos manuais. Sempre sonhei em trabalhar em casa, construir meu próprio negócio e acompanhar de perto o crescimento das minhas filhas.</p>
+          <p>Minha trajetória começou com o crochê, criando bichinhos de amigurumi, até que precisei parar por causa de uma tendinite. Depois, me reinventei na papelaria empresarial e na criação de quadros, até encontrar no universo digital uma nova forma de expressar minha criatividade.</p>
+          <p>Foi dessa paixão que nasceu o Pack Sacola Nuvem: uma maneira de transformar minha experiência com design em artes lindas e práticas, para facilitar também a rotina de outras artesãs.</p>
+          <p>Com muito carinho, construí uma comunidade no Instagram que já ultrapassa <strong class="st-hl">20 mil seguidores</strong>. Hoje, cada criação carrega um pedacinho da minha história e muito amor de mãe.</p>
+          <p class="st-close">Porque por trás de cada arte existe um sonho, e o meu é ajudar você a transformar o seu em realidade! 💗</p>
+        </div>
+        <figure class="story-photo">
+          <img src="images/mari-especialista-720w.webp" srcset="images/mari-especialista-480w.webp 480w, images/mari-especialista-720w.webp 720w, images/mari-especialista.webp 1020w" sizes="(max-width:860px) 340px, 440px" width="1020" height="1360" alt="Mari, criadora do Pack Sacola Nuvem, sorrindo com blazer rosa" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
   </section>
